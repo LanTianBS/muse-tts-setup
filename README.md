@@ -153,18 +153,10 @@ tailscale serve status
 
 ## 4. 貼給 Muse
 
-先看 `/health` 的 `voice`。如果你照上方以 `-VoiceId tsukuyomi` 啟動，下面提示詞可以直接使用；如果你使用自己的錄音，請將提示詞裡的聲音 ID（包括 JSON 內的 `voice`）換成實際值，並把聲音來源、條款和測試語言改成自己的設定。
-
-1. 在部署主機開啟 **命令提示字元（CMD）**，執行 `tailscale serve status`。
-2. 找到下方寫著 `proxy http://127.0.0.1:9890` 的區塊，複製它上方的完整 HTTPS 網址。用這個網址替換提示詞的 **TTS 基礎網址**，保留 `:8443` 或你實際使用的連接埠。
-3. 同一個 CMD 貼上下列指令並按 Enter。看到 `Paste HTTPS URL` 時，貼上剛複製的網址，再按 Enter。
-
-   ```cmd
-   powershell -NoProfile -Command "([uri](Read-Host 'Paste HTTPS URL')).Host"
-   ```
-
-   如果貼入 `https://example-desktop.example-tailnet.ts.net:8443`，CMD 會輸出 `example-desktop.example-tailnet.ts.net`。把這行輸出貼到提示詞的 **api_hosts**，只填主機名稱。
-4. 確認提示詞內的網址和 `api_hosts` 兩處都已替換，再貼給 Muse。需要 token 時，用 `Copy-Token.cmd` 複製，並填入 Muse 的安全輸入卡。
+1. 在部署電腦開啟 CMD，輸入 `tailscale serve status`，找到指向 `127.0.0.1:9890` 的 HTTPS 網址。
+2. 將下方提示詞的 **TTS 基礎網址**換成找到的完整網址。將 **api_hosts** 換成網址中的主機名稱，去掉 `https://`、`:8443` 和路徑。例如 `https://example.ts.net:8443` 的主機名稱是 `example.ts.net`。
+3. 確認 [健康檢查](http://127.0.0.1:9890/health) 的 `voice`。若顯示 `tsukuyomi`，可使用下方範例。若使用其他聲音，請將提示詞中的聲音 ID、來源和語言改成實際設定。
+4. 複製下方整段提示詞貼給 Muse。Muse 要求 token 時，雙擊 `Copy-Token.cmd` 複製，再貼入安全輸入卡。
 
 ### 以下內容整段複製給 Muse
 
