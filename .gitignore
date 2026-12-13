@@ -29,3 +29,5 @@ engine/TEMP/
 !/voice/.gitkeep
 
 !/examples/kokoro-reference.wav
+
+/training/example.list

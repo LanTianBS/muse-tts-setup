@@ -31,6 +31,10 @@ Muse TTS Setup 專案資料夾
 
 範例來自 Kokoro Speech Dataset，朗讀者為 LibriVox 的 ekzemplaro。資料集將錄音標示為美國公有領域，其他地區請確認當地適用的權利。 [範例來源與授權](examples/ATTRIBUTION.md)
 
+### 訓練資料格式範例
+
+專案也提供一筆 WAV 和逐字稿轉成 GPT-SoVITS 標註檔的範例，步驟見 [訓練資料說明](training/README.md)。
+
 ### 聲音授權與 Tsukuyomi 範例
 
 建議選用自己有權使用的錄音。使用第三方聲庫時，建議先核對官方授權與署名方式。
