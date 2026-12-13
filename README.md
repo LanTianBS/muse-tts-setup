@@ -13,7 +13,7 @@
 - **首次安裝**：需要網路與 WinGet（Windows 的應用程式安裝工具）。若已安裝 uv，可直接使用。建議 CPU 版預留 6 GB 磁碟空間，GPU 版預留 15 GB。
 - **在哪裡執行**：一般啟動可雙擊 `Deploy.cmd`。執行帶參數的指令時，在專案資料夾的檔案總管地址列輸入 `cmd` 後按 Enter。連接 Muse 時再依 [Tailscale 教學](#3-安裝-tailscale)設定；本機試聽可以先做。
 
-1. 從 GitHub 按 **Code → Download ZIP**。完整解壓，開啟看得到 `Deploy.cmd` 的那一層。
+1. 從 GitHub 按 **Code → Download ZIP**。完整解壓，開啟看得到 `Deploy.cmd` 的那一層。想先使用內附範例，可以直接前往第 2 步啟動。
 2. 選 **一段 5–8 秒**、只有一個人說話、沒有背景音樂的錄音。程式接受 **3–10 秒、單聲道 WAV**。若手上是 MP3，用 Audacity 等音訊編輯器裁切並匯出為單聲道 WAV，建議選 16-bit PCM。
 3. 開啟專案內的 **`voice`** 資料夾，把那一段錄音命名為 **`reference.wav`**。用記事本把錄音中說的原句完整打出來，以 UTF-8 儲存為同一資料夾的 **`reference.txt`**。保留原語言，日文音檔就寫日文原句。檔案總管可開啟「檢視 → 顯示 → 副檔名」，確認檔名沒有變成 `reference.wav.wav` 或 `reference.txt.txt`。
 
@@ -25,6 +25,12 @@ Muse TTS Setup 專案資料夾
    └─ reference.txt   ← 這段錄音的逐字稿
 ```
 
+### 內附日文示範聲音
+
+專案內附一段約 3.8 秒的日文參考音與逐字稿。第一次啟動時，若 `voice/` 裡尚未放入參考音和逐字稿，程式會自動準備這組範例，可直接雙擊 `Deploy.cmd` 試聽。要換成自己的聲音，請將 `voice/reference.wav` 和 `voice/reference.txt` 一起替換。
+
+範例來自 Kokoro Speech Dataset，朗讀者為 LibriVox 的 ekzemplaro。資料集將錄音標示為美國公有領域，其他地區請確認當地適用的權利。 [範例來源與授權](examples/ATTRIBUTION.md)
+
 ### 聲音授權與 Tsukuyomi 範例
 
 建議選用自己有權使用的錄音。使用第三方聲庫時，建議先核對官方授權與署名方式。
@@ -34,7 +40,7 @@ Tsukuyomi 範例來自 **つくよみちゃんコーパス Vol.1（CV：夢前�
 ## 2. 啟動並確認本機服務
 
 1. **日文參考音**雙擊 `Deploy.cmd`。程式會下載並驗證基礎模型，支援的 NVIDIA GPU 優先，其餘使用 CPU。首次執行需要下載至少約 1.31 GB 模型，再加上 Python 與推理套件。
-2. 想讓 Muse 依照下方 Tsukuyomi 範例設定時，在檔案總管上方的**地址列**輸入 `cmd` 並按 Enter。在出現的黑色視窗輸入這一行：
+2. 使用 Tsukuyomi 參考音並想依照下方 Tsukuyomi 範例設定時，在檔案總管上方的**地址列**輸入 `cmd` 並按 Enter。在出現的黑色視窗輸入這一行：
 
    ```cmd
    Deploy.cmd -VoiceId tsukuyomi

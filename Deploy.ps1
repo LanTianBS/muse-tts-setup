@@ -39,6 +39,14 @@ if ($CopyToken) {
 }
 
 $reference = Join-Path $PSScriptRoot 'voice'
+New-Item -ItemType Directory -Path $reference -Force | Out-Null
+$audioFile = Join-Path $reference 'reference.wav'
+$textFile = Join-Path $reference 'reference.txt'
+if (-not (Test-Path -LiteralPath $audioFile) -and -not (Test-Path -LiteralPath $textFile)) {
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'examples/kokoro-reference.wav') -Destination $audioFile
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'examples/kokoro-reference.txt') -Destination $textFile
+    Write-Host '已準備 Kokoro 日文示範參考音。'
+}
 foreach ($name in @('reference.wav', 'reference.txt')) {
     if (-not (Test-Path -LiteralPath (Join-Path $reference $name) -PathType Leaf)) {
         throw "Missing voice/$name. Put one WAV and its transcript in the voice folder, then run Deploy.cmd again."
