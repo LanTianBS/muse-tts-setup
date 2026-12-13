@@ -4,14 +4,14 @@
 
 本專案由 **OpenAI Codex 輔助**開發、檢查與撰寫教學。
 
-## 啟動環境
+## 1. 準備語音檔案
+
+### 啟動環境
 
 - **作業系統**：Windows 10 或 Windows 11，64 位元。建議把專案解壓到可寫入的資料夾，例如 `C:\TTS\muse-tts-setup`。
 - **Python 版本**：本專案使用 **Python 3.12（64 位元）**。雙擊 `Deploy.cmd` 後，uv 會準備對應的 Python 環境。電腦已裝其他版本的 Python 也可以照常操作。
 - **首次安裝**：需要網路與 WinGet（Windows 的應用程式安裝工具）。若已安裝 uv，可直接使用。建議 CPU 版預留 6 GB 磁碟空間，GPU 版預留 15 GB。
-- **在哪裡執行**：一般啟動可雙擊 `Deploy.cmd`。執行帶參數的指令時，在專案資料夾的檔案總管地址列輸入 `cmd` 後按 Enter。連接 Muse 時再依 [Tailscale 教學](#使用-tailscale-連接-meta-muse)設定；本機試聽可以先做。
-
-## 1. 準備語音檔案
+- **在哪裡執行**：一般啟動可雙擊 `Deploy.cmd`。執行帶參數的指令時，在專案資料夾的檔案總管地址列輸入 `cmd` 後按 Enter。連接 Muse 時再依 [Tailscale 教學](#3-安裝-tailscale)設定；本機試聽可以先做。
 
 1. 從 GitHub 按 **Code → Download ZIP**。完整解壓，開啟看得到 `Deploy.cmd` 的那一層。
 2. 選 **一段 5–8 秒**、只有一個人說話、沒有背景音樂的錄音。程式接受 **3–10 秒、單聲道 WAV**。若手上是 MP3，用 Audacity 等音訊編輯器裁切並匯出為單聲道 WAV，建議選 16-bit PCM。
@@ -48,9 +48,9 @@ Tsukuyomi 範例來自 **つくよみちゃんコーパス Vol.1（CV：夢前�
    - 也可開啟 [本機健康檢查](http://127.0.0.1:9890/health)，確認 `model_loaded` 是 `true`。
 5. 服務運行期間保留視窗。要關閉時按 **Ctrl+C**，或雙擊 `Stop-Server.cmd`。再次啟動會沿用已下載的模型和 token。
 
-## 建議配置與運行時間
+### 建議配置與運行時間
 
-### 建議配置
+#### 建議配置
 
 | 項目 | CPU 使用 | NVIDIA GPU 使用 |
 | --- | --- | --- |
@@ -62,7 +62,7 @@ Tsukuyomi 範例來自 **つくよみちゃんコーパス Vol.1（CV：夢前�
 
 這些是部署參考值。首次執行需下載約 1.31 GB 的基礎模型，另有 Python 和推理套件。首次下載與安裝時間會隨網路、快取及選用的裝置而變動。
 
-### 測試配置與結果
+#### 測試配置與結果
 
 Windows x64、Intel Core i5-13600K（14 核／20 執行緒）、32 GB RAM、NVIDIA GeForce RTX 4070（12 GB VRAM，驅動 610.88）。測試先備好套件與模型，用同一段約 6.13 秒的日文參考音，每種裝置各透過同一台電腦的 HTTP API 合成同一句日文「こんばんは。今日もおつかれさまでした。」4 次。
 
@@ -73,7 +73,7 @@ Windows x64、Intel Core i5-13600K（14 核／20 執行緒）、32 GB RAM、NVID
 
 輸出的 WAV 約 2.80–3.56 秒。合成時間從送出請求算到收到完整 WAV。測試透過同一台電腦的 HTTP API 進行，Muse 實際使用時還會加上 Tailscale 傳輸與客戶端播放準備時間。
 
-## 取得 token 和呼叫
+### 取得 token 和呼叫
 
 雙擊 **Copy-Token.cmd** 可把 token 複製到剪貼簿，貼給自己的客戶端設定。預設 token 只有第一次生成，使用 Windows DPAPI 加密存於 `.local\token.dpapi`，同 Windows 帳號再啟動會沿用。已設定 `VOICE_API_TOKEN` 的進階使用者會優先使用環境中的 token。
 
@@ -99,7 +99,7 @@ Remove-Variable token
 
 成功回傳 16-bit 單聲道 PCM WAV。401 請檢查 token，429 請等候並依 `Retry-After` 重試，503 表示模型尚未就緒。服務同時間只處理一筆合成。部署使用 9890，能與常用 9888 的既有 TTS 並存。
 
-## 自訂啟動及排錯
+### 自訂啟動及排錯
 
 ```powershell
 .\Deploy.cmd -Device cpu -Port 9891
@@ -110,9 +110,9 @@ Remove-Variable token
 - 若下載中斷，重跑部署會核對已下載檔案並完成其餘工作。若校驗失敗，先停止程式並確認官方來源。把 `.local\voice-assets` 和 `.local\voice-asset-digest.txt` 一起移至備份位置，再重跑部署。
 - 沒有相容 NVIDIA 驅動或顯示記憶體不足，請用 `-Device cpu`。啟動錯誤或合成失敗請先看 `.local\server.log`。
 
-## 使用 Tailscale 連接 Meta Muse
+## 3. 安裝 Tailscale
 
-1. 在 **部署 TTS 的桌機**及 **實際執行 MUSE API 請求的裝置或主機**安裝 Tailscale，登入同一個 tailnet。若由雲端後端發出請求，該後端也需要能連到你的 tailnet。
+1. 前往 [Tailscale 官方下載頁](https://tailscale.com/download)，在 **部署 TTS 的桌機**及 **實際執行 MUSE API 請求的裝置或主機**安裝 Tailscale，登入同一個 tailnet。若由雲端後端發出請求，該後端也需要能連到你的 tailnet。
 2. 在桌機開啟 [本機健康檢查](http://127.0.0.1:9890/health)，確認顯示 `"model_loaded": true`。
 3. 用系統管理員身分開啟命令提示字元（CMD）。先查看目前的代理，確認 `8443` 空著，再執行下列指令。若 Tailscale 顯示啟用 HTTPS 的連結，請由有權限的 tailnet 管理員依畫面完成，然後重跑。此例在 `8443` 加一個代理，可與原本使用 `443` 的服務各自運行。 [Tailscale Serve 指令](https://tailscale.com/docs/reference/tailscale-cli/serve)
 
@@ -141,7 +141,7 @@ tailscale serve status
 
 如果 MUSE 端連線逾時，先確認發出請求的主機可連到 tailnet，並在存取規則中只允許對應的 MUSE 主機或身分連至桌機 TCP `8443`。若 `/health` 正常而 `/tts` 回 `401`，請檢查 Bearer token。Serve 適用於 tailnet 內部連線。若只想停用此例的 `8443`，執行 `tailscale serve --https=8443 off` 後再查看狀態。若要讓第三方使用，請先確認官方第③節的署名與展示條件。 [Tailscale 存取規則](https://tailscale.com/docs/features/access-control) · [聲庫官方規約](https://tyc.rei-yumesaki.net/material/corpus/)
 
-## 貼給 Muse 的提示詞
+## 4. 貼給 Muse
 
 先看 `/health` 的 `voice`。如果你照上方以 `-VoiceId tsukuyomi` 啟動，下面提示詞可以直接使用；如果你使用自己的錄音，請將提示詞裡的聲音 ID（包括 JSON 內的 `voice`）換成實際值，並把聲音來源、條款和測試語言改成自己的設定。
 
